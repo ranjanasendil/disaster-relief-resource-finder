@@ -1,0 +1,2279 @@
+/* Reset default browser spacing */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+html{
+    scroll-behavior: smooth;
+}
+/* Style for the entire webpage */
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f5f7fa;
+}
+/* Header */
+header {
+    background-color: #005bb6;
+    color: rgba(255, 255, 255, 0.941);
+    text-align: center;
+    padding: 20px;
+}
+/* Navigation Bar */
+nav {
+    background-color: #023e8a;
+    padding: 15px;
+}
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+}
+nav ul li {
+    margin: 0 20px;
+}
+nav ul li a {
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+}
+/* Hero Section */
+.hero{
+
+    position: relative;
+
+    background: url("../images/hero.jpg");
+
+    background-size: cover;
+
+    background-position: center;
+
+    background-repeat: no-repeat;
+
+    height: 90vh;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: center;
+
+    align-items: center;
+
+    text-align: center;
+
+    padding: 20px;
+
+    overflow: hidden;
+
+}
+.hero::before{
+
+    content:"";
+
+    position:absolute;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,0.55);
+
+}
+.hero h2,
+.hero p,
+.hero-buttons{
+
+    position: relative;
+
+    z-index: 2;
+
+}
+.hero h2{
+
+    font-size:60px;
+
+    color:white;
+
+    margin-bottom:20px;
+
+}
+.hero p{
+
+    font-size:20px;
+
+    color:white;
+
+    max-width:700px;
+
+    margin:0 auto 30px;
+
+    line-height:1.6;
+
+}
+.btn{
+
+    display:inline-block;
+
+    background:#0077b6;
+
+    color:white;
+
+    padding:15px 35px;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    transition:0.3s;
+
+}
+.hero-buttons{
+    margin-top:30px;
+}
+.btn-secondary{
+
+    display:inline-block;
+
+    background:white;
+
+    color:#0077b6;
+
+    padding:15px 35px;
+
+    border:2px solid #0077b6;
+
+    border-radius:50px;
+
+    text-decoration:none;
+
+    font-weight:bold;
+
+    margin-left:15px;
+
+}
+.btn:hover{
+
+    background:#023e8a;
+
+    transition:0.3s;
+
+}
+.btn-secondary{
+
+    transition:0.3s;
+
+}
+.btn-secondary:hover{
+
+    background:#0077b6;
+
+    color:white;
+
+}
+/* ===========================
+   Statistics Section
+=========================== */
+.stats{
+
+    padding:80px 10%;
+
+    background:#f8f9fa;
+
+    text-align:center;
+
+}
+.stats h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:50px;
+
+}
+.stats-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+.stat-card{
+
+    background:white;
+
+    padding:35px 20px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+
+    cursor: pointer;
+
+}
+.stat-card:hover{
+
+    transform:translateY(-10px) scale(1.03);
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.2);
+
+}
+
+}
+.stat-card h3{
+
+    font-size:50px;
+
+    margin-bottom:15px;
+
+}
+.stat-card h4{
+
+    font-size:36px;
+
+    color:#0077b6;
+
+    margin-bottom:10px;
+
+}
+.stat-card p{
+
+    font-size:18px;
+
+    color:#555;
+
+}
+/* ===========================
+   Disaster Types Section
+=========================== */
+
+.disasters{
+
+    padding:80px 10%;
+
+    background:white;
+
+    text-align:center;
+
+}
+.disasters h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:50px;
+
+}
+.disaster-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+.disaster-card{
+
+    background:#f8f9fa;
+
+    padding:30px 20px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+.disaster-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+
+}
+.icon{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+.disaster-card h3{
+
+    font-size:28px;
+
+    color:#023e8a;
+
+    margin-bottom:15px;
+
+}
+.disaster-card p{
+
+    color:#555;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+
+}
+.card-btn{
+
+    display:inline-block;
+
+    background:#0077b6;
+
+    color:white;
+
+    text-decoration:none;
+
+    padding:12px 28px;
+
+    border-radius:50px;
+
+    transition:0.3s;
+
+    font-weight:600;
+
+}
+.card-btn:hover{
+
+    background:#023e8a;
+
+}
+#results{
+
+    margin-top:20px;
+
+}
+
+.result-card{
+
+    background:white;
+
+    padding:20px;
+
+    border-radius:10px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+}
+/* ===========================
+   Emergency Contacts Section
+=========================== */
+
+.contacts{
+
+    padding:80px 10%;
+
+    background:#f8f9fa;
+
+    text-align:center;
+
+}
+
+.contacts h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:50px;
+
+}
+
+.contact-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.contact-card{
+
+    background:white;
+
+    padding:35px 20px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+
+}
+
+.contact-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+
+}
+
+.contact-icon{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.contact-card h3{
+
+    font-size:26px;
+
+    color:#023e8a;
+
+    margin-bottom:15px;
+
+}
+
+.contact-card p{
+
+    font-size:24px;
+
+    font-weight:bold;
+
+    color:#0077b6;
+
+}
+/* ===========================
+   Safety Tips Section
+=========================== */
+
+.safety{
+
+    padding:80px 10%;
+
+    background:white;
+
+    text-align:center;
+
+}
+
+.safety h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:50px;
+
+}
+
+.safety-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(4,1fr);
+
+    gap:30px;
+
+}
+
+.safety-card{
+
+    background:#f8f9fa;
+
+    padding:30px 25px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.safety-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+
+}
+
+.safety-card .icon{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.safety-card h3{
+
+    color:#023e8a;
+
+    margin-bottom:20px;
+
+}
+
+.safety-card ul{
+
+    list-style:none;
+
+    text-align:left;
+
+}
+
+.safety-card ul li{
+
+    margin-bottom:12px;
+
+    color:#555;
+
+    line-height:1.6;
+
+}
+
+.safety-card ul li::before{
+
+    content:"✔ ";
+
+    color:green;
+
+    font-weight:bold;
+
+}
+/* ===========================
+   Latest Disaster Updates
+=========================== */
+
+.news{
+
+    padding:80px 10%;
+
+    background:#f8f9fa;
+
+    text-align:center;
+
+}
+
+.news h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:50px;
+
+}
+
+.news-container{
+
+    display:grid;
+
+    grid-template-columns:repeat(3,1fr);
+
+    gap:30px;
+
+}
+
+.news-card{
+
+    background:white;
+
+    padding:30px 25px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.08);
+
+    transition:0.3s;
+
+}
+
+.news-card:hover{
+
+    transform:translateY(-10px);
+
+    box-shadow:0 15px 30px rgba(0,0,0,0.15);
+
+}
+
+.news-icon{
+
+    font-size:55px;
+
+    margin-bottom:20px;
+
+}
+
+.news-card h3{
+
+    color:#023e8a;
+
+    margin-bottom:15px;
+
+    font-size:26px;
+
+}
+
+.news-card p{
+
+    color:#555;
+
+    line-height:1.6;
+
+    margin-bottom:25px;
+
+}
+
+.news-btn{
+
+    background:#0077b6;
+
+    color:white;
+
+    border:none;
+
+    padding:12px 28px;
+
+    border-radius:50px;
+
+    cursor:pointer;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    transition:0.3s;
+
+}
+
+.news-btn:hover{
+
+    background:#023e8a;
+
+} 
+/* ===========================
+   Popup Modal
+=========================== */
+
+.modal{
+
+    display:none;
+
+    position:fixed;
+
+    top:0;
+
+    left:0;
+
+    width:100%;
+
+    height:100%;
+
+    background:rgba(0,0,0,0.6);
+
+    justify-content:center;
+
+    align-items:center;
+
+    z-index:1000;
+
+}
+
+.modal-content{
+
+    background:white;
+
+    width:500px;
+
+    max-width:90%;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    position:relative;
+
+    text-align:center;
+
+    animation:popup 0.3s ease;
+
+}
+
+.close{
+
+    position:absolute;
+
+    top:15px;
+
+    right:20px;
+
+    font-size:30px;
+
+    cursor:pointer;
+
+    color:#555;
+
+}
+
+.close:hover{
+
+    color:red;
+
+}
+
+#modalTitle{
+
+    color:#023e8a;
+
+    margin-bottom:20px;
+
+}
+
+#modalText{
+
+    color:#555;
+
+    line-height:1.8;
+
+}
+
+@keyframes popup{
+
+    from{
+
+        transform:scale(0.8);
+
+        opacity:0;
+
+    }
+
+    to{
+
+        transform:scale(1);
+
+        opacity:1;
+
+    }
+
+}
+/* ===========================
+   Volunteer Registration
+=========================== */
+.volunteer{
+    padding:80px 10%;
+    background:white;
+    text-align:center;
+}
+
+.volunteer h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:40px;
+
+}
+
+
+#volunteerForm{
+
+    max-width:600px;
+
+    margin:auto;
+
+    background:#f8f9fa;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+}
+
+
+#volunteerForm input,
+#volunteerForm select{
+
+    width:100%;
+
+    padding:15px;
+
+    margin-bottom:20px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+    outline:none;
+
+}
+
+
+#volunteerForm input:focus,
+#volunteerForm select:focus{
+
+    border-color:#0077b6;
+
+}
+
+
+#volunteerForm button{
+
+    width:100%;
+
+    padding:15px;
+
+    background:#0077b6;
+
+    color:white;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+
+#volunteerForm button:hover{
+
+    background:#023e8a;
+
+}
+
+
+#successMessage{
+
+    margin-top:20px;
+
+    color:green;
+
+    font-size:18px;
+
+    font-weight:bold;
+
+}
+/* ===========================
+   Dark Mode Button
+=========================== */
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:20px 10%;
+
+}
+
+#themeToggle{
+
+    background:white;
+
+    color:#023e8a;
+
+    border:none;
+
+    padding:12px 20px;
+
+    border-radius:30px;
+
+    cursor:pointer;
+
+    font-weight:bold;
+
+    transition:0.3s;
+
+}
+
+#themeToggle:hover{
+
+    background:#023e8a;
+
+    color:white;
+
+}
+
+/* ===========================
+   DARK MODE
+=========================== */
+
+.dark-mode{
+    background:#121212;
+    color:white;
+}
+
+.dark-mode header{
+    background:#1f1f1f;
+}
+
+.dark-mode nav{
+    background:#2b2b2b;
+}
+
+.dark-mode .stats,
+.dark-mode .disasters,
+.dark-mode .resources,
+.dark-mode .contacts,
+.dark-mode .safety,
+.dark-mode .news,
+.dark-mode .volunteer{
+    background:#1a1a1a;
+}
+
+.dark-mode .stat-card,
+.dark-mode .disaster-card,
+.dark-mode .contact-card,
+.dark-mode .safety-card,
+.dark-mode .news-card,
+.dark-mode .result-card,
+.dark-mode #volunteerForm{
+    background:#2b2b2b;
+    color:white;
+}
+
+.dark-mode input,
+.dark-mode select{
+    background:#3a3a3a;
+    color:white;
+    border:1px solid #555;
+}
+
+.dark-mode input::placeholder{
+    color:#cccccc;
+}
+
+.dark-mode h2,
+.dark-mode h3,
+.dark-mode h4{
+    color:#4fc3f7;
+}
+
+.dark-mode p,
+.dark-mode li{
+    color:#dddddd;
+}
+
+.dark-mode .modal-content{
+    background:#2b2b2b;
+    color:white;
+}
+
+.dark-mode .close{
+    color:white;
+}
+
+.dark-mode #themeToggle{
+    background:#4fc3f7;
+    color:#121212;
+}
+.dark-mode .weather{
+
+    background:#1a1a1a;
+
+}
+
+.dark-mode .weather-box{
+
+    background:#2b2b2b;
+
+}
+/* ===========================
+   Responsive Design
+=========================== */
+
+@media (max-width: 992px){
+
+    .stats-container,
+    .disaster-container,
+    .contact-container,
+    .safety-container,
+    .news-container{
+
+        grid-template-columns:repeat(2,1fr);
+
+    }
+
+}
+
+@media (max-width:768px){
+
+    header{
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    nav ul{
+
+        flex-direction:column;
+
+        align-items:center;
+
+        gap:15px;
+
+    }
+
+    .hero h2{
+
+        font-size:40px;
+
+    }
+
+    .hero p{
+
+        font-size:18px;
+
+    }
+
+    .stats-container,
+    .disaster-container,
+    .contact-container,
+    .safety-container,
+    .news-container{
+
+        grid-template-columns:1fr;
+
+    }
+
+    .hero-buttons{
+
+        display:flex;
+
+        flex-direction:column;
+
+        gap:15px;
+
+    }
+
+    .btn-secondary{
+
+        margin-left:0;
+
+    }
+
+}
+/* ===========================
+   Back To Top Button
+=========================== */
+
+#topBtn{
+
+    display:none;
+
+    position:fixed;
+
+    bottom:30px;
+
+    right:30px;
+
+    width:55px;
+
+    height:55px;
+
+    border:none;
+
+    border-radius:50%;
+
+    background:#0077b6;
+
+    color:white;
+
+    font-size:24px;
+
+    cursor:pointer;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.25);
+
+    transition:0.3s;
+
+    z-index:999;
+
+}
+
+#topBtn:hover{
+
+    background:#023e8a;
+
+    transform:translateY(-5px);
+
+}
+/* ===========================
+   Scroll Reveal Animation
+=========================== */
+
+.hidden{
+
+    opacity:0;
+
+    transform:translateY(80px);
+
+    transition:all 0.5s ease;
+
+}
+
+.show{
+
+    opacity:1;
+
+    transform:translateY(0);
+
+}
+/* ===========================
+   Weather Section
+=========================== */
+
+.weather{
+
+    padding:80px 10%;
+
+    text-align:center;
+
+    background:#f8f9fa;
+
+}
+
+.weather h2{
+
+    font-size:40px;
+
+    color:#023e8a;
+
+    margin-bottom:40px;
+
+}
+
+.weather-box{
+
+    max-width:600px;
+
+    margin:auto;
+
+    background:white;
+
+    padding:40px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+}
+
+.weather-box input{
+
+    width:70%;
+
+    padding:15px;
+
+    border:1px solid #ccc;
+
+    border-radius:8px;
+
+    font-size:16px;
+
+}
+
+.weather-box button{
+
+    padding:15px 25px;
+
+    background:#0077b6;
+
+    color:white;
+
+    border:none;
+
+    border-radius:8px;
+
+    cursor:pointer;
+
+    margin-left:10px;
+
+}
+
+.weather-box button:hover{
+
+    background:#023e8a;
+
+}
+
+#weatherResult{
+
+    margin-top:25px;
+
+    font-size:20px;
+
+}
+/* ===========================
+   Resource Finder Results
+=========================== */
+
+.resource-title{
+
+    margin-top:30px;
+
+    margin-bottom:25px;
+
+    color:#023e8a;
+
+    font-size:28px;
+
+}
+
+.resource-grid{
+
+    display:grid;
+
+    grid-template-columns:repeat(2,1fr);
+
+    gap:20px;
+
+    margin-top:20px;
+
+}
+
+.resource-item{
+
+    background:white;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.1);
+
+    transition:0.3s;
+
+}
+
+.resource-item:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 12px 25px rgba(0,0,0,0.15);
+
+}
+
+.resource-icon{
+
+    font-size:45px;
+
+    margin-bottom:15px;
+
+}
+
+.resource-item h3{
+
+    color:#023e8a;
+
+    margin-bottom:10px;
+
+}
+
+.resource-item p{
+
+    color:#555;
+
+    line-height:1.6;
+
+    margin-bottom:12px;
+
+}
+
+.resource-item strong{
+
+    color:#0077b6;
+
+}
+.dark-mode .resource-item{
+
+    background:#2b2b2b;
+
+    color:white;
+
+}
+
+.dark-mode .resource-item h3{
+
+    color:#4fc3f7;
+
+}
+
+.dark-mode .resource-item p{
+
+    color:#dddddd;
+
+}
+
+.dark-mode .resource-title{
+
+    color:#4fc3f7;
+
+}
+/* ===========================
+   Emergency Resource Map
+=========================== */
+
+#map{
+
+    width:100%;
+
+    height:400px;
+
+    margin-top:30px;
+
+    border-radius:15px;
+
+    box-shadow:0 8px 20px rgba(0,0,0,0.15);
+
+}
+/* ===========================
+   Use My Location Button
+=========================== */
+
+.location-btn{
+
+    margin:15px 0;
+
+    padding:12px 25px;
+
+    background:#023e8a;
+
+    color:white;
+
+    border:none;
+
+    border-radius:50px;
+
+    font-size:16px;
+
+    font-weight:600;
+
+    cursor:pointer;
+
+    transition:0.3s;
+
+}
+
+.location-btn:hover{
+
+    background:#0077b6;
+
+    transform:translateY(-2px);
+
+}
+/* ==========================
+   Emergency Alert
+========================== */
+
+.alert-section {
+    padding: 25px 10%;
+    background: #fff3cd;
+}
+
+.alert-box {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 25px;
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    background: #fff;
+    border-left: 6px solid #ff9800;
+
+    border-radius: 12px;
+
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.alert-icon {
+    font-size: 40px;
+}
+
+.alert-box h2 {
+    color: #d35400;
+    margin-bottom: 5px;
+}
+
+.alert-box p {
+    color: #555;
+}
+
+.alert-box button {
+    margin-left: auto;
+
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #ff9800;
+    color: white;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.alert-box button:hover {
+    background: #e68900;
+}
+
+/* Dark mode */
+
+.dark-mode .alert-section {
+    background: #262000;
+}
+
+.dark-mode .alert-box {
+    background: #2b2b2b;
+}
+
+.dark-mode .alert-box p {
+    color: #ddd;
+}
+/* ==========================
+   Use My Location Button
+========================== */
+
+.location-btn {
+    padding: 14px 20px;
+    margin: 10px 0;
+
+    border: none;
+    border-radius: 25px;
+
+    background: #023e8a;
+    color: white;
+
+    font-size: 15px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.location-btn:hover {
+    background: #0077b6;
+    transform: translateY(-2px);
+}
+
+.dark-mode .location-btn {
+    background: #4fc3f7;
+    color: #121212;
+}
+
+.dark-mode .location-btn:hover {
+    background: #81d4fa;
+}
+/* ==========================
+   Emergency Call Buttons
+========================== */
+
+.call-btn {
+    display: inline-block;
+    margin-top: 15px;
+
+    padding: 10px 22px;
+
+    background: #0077b6;
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 25px;
+
+    font-weight: 600;
+
+    transition: 0.3s;
+}
+
+.call-btn:hover {
+    background: #023e8a;
+    transform: translateY(-2px);
+}
+
+/* Dark Mode */
+
+.dark-mode .call-btn {
+    background: #4fc3f7;
+    color: #121212;
+}
+
+.dark-mode .call-btn:hover {
+    background: #81d4fa;
+}
+/* ==========================
+   Resource Finder Results
+========================== */
+
+.resource-list {
+    margin-top: 20px;
+    display: grid;
+    gap: 15px;
+}
+
+.resource-item {
+    background: #f8f9fa;
+    padding: 18px;
+    border-radius: 10px;
+    text-align: left;
+    border-left: 5px solid #0077b6;
+}
+
+.resource-item strong {
+    color: #023e8a;
+}
+
+.resource-item p {
+    margin-top: 8px;
+    color: #555;
+}
+
+/* Dark Mode */
+
+.dark-mode .resource-item {
+    background: #2b2b2b;
+    color: white;
+}
+
+.dark-mode .resource-item strong {
+    color: #4fc3f7;
+}
+
+.dark-mode .resource-item p {
+    color: #dddddd;
+}
+/* Resource Finder Action Buttons */
+
+.resource-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    justify-content: center;
+}
+
+.resource-actions button,
+.emergency-call {
+    border: none;
+    padding: 12px 20px;
+    border-radius: 25px;
+    background: #0077b6;
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.resource-actions button:hover,
+.emergency-call:hover {
+    background: #023e8a;
+}
+
+.dark-mode .resource-actions button,
+.dark-mode .emergency-call {
+    background: #0288d1;
+}
+/* ==========================
+   Emergency Contact Links
+========================== */
+
+.emergency-number {
+    display: inline-block;
+    color: #0077b6;
+    text-decoration: none;
+    font-size: 24px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.emergency-number:hover {
+    color: #023e8a;
+    transform: scale(1.08);
+}
+
+.dark-mode .emergency-number {
+    color: #4fc3f7;
+}
+/* ==========================
+   Emergency Call Buttons
+========================== */
+
+.call-btn {
+    display: inline-block;
+    background: #0077b6;
+    color: white;
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 50px;
+    font-size: 17px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.call-btn:hover {
+    background: #023e8a;
+    transform: scale(1.05);
+}
+
+/* Dark Mode */
+
+.dark-mode .call-btn {
+    background: #0288d1;
+    color: white;
+}
+
+.dark-mode .call-btn:hover {
+    background: #4fc3f7;
+    color: #121212;
+}
+/* ==========================
+   RESPONSIVE DESIGN
+========================== */
+
+/* Tablet */
+@media (max-width: 900px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .disaster-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .contact-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .safety-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .news-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .hero h2 {
+        font-size: 45px;
+    }
+
+}
+
+
+/* Mobile */
+@media (max-width: 600px) {
+
+    header {
+        flex-direction: column;
+        gap: 15px;
+        padding: 15px;
+    }
+
+    nav {
+        padding: 10px;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 12px;
+    }
+
+    nav ul li {
+        margin: 0;
+    }
+
+    .hero {
+        height: 75vh;
+        padding: 15px;
+    }
+
+    .hero h2 {
+        font-size: 35px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-buttons {
+        display: flex;
+        flex-direction: column;
+        gap: 15px;
+        width: 100%;
+        align-items: center;
+    }
+
+    .btn,
+    .btn-secondary {
+        width: 90%;
+        margin-left: 0;
+        text-align: center;
+    }
+
+    .stats-container,
+    .disaster-container,
+    .contact-container,
+    .safety-container,
+    .news-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stats,
+    .disasters,
+    .contacts,
+    .safety,
+    .news,
+    .volunteer {
+        padding: 50px 5%;
+    }
+
+    .stats h2,
+    .disasters h2,
+    .contacts h2,
+    .safety h2,
+    .news h2,
+    .volunteer h2 {
+        font-size: 30px;
+    }
+
+    #volunteerForm {
+        padding: 25px;
+    }
+
+    .resource-actions {
+        flex-direction: column;
+    }
+
+    .resource-actions button,
+    .emergency-call {
+        width: 100%;
+        text-align: center;
+    }
+
+}
+/* ==========================
+   Disaster Cards UI Upgrade
+========================== */
+
+.disaster-container {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+    max-width: 1200px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+.disaster-card {
+    background: white;
+    border-radius: 18px;
+    padding: 30px 22px;
+    text-align: center;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #eef2f7;
+}
+
+.disaster-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15);
+}
+
+.disaster-icon {
+    font-size: 55px;
+    margin-bottom: 15px;
+    transition: transform 0.3s ease;
+}
+
+.disaster-card:hover .disaster-icon {
+    transform: scale(1.15);
+}
+
+.disaster-card h3 {
+    color: #064e9b;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.disaster-card p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+}
+
+.disaster-card button {
+    border: none;
+    background: #0788c9;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.disaster-card button:hover {
+    background: #064e9b;
+    transform: scale(1.05);
+}
+
+
+/* Mobile */
+@media (max-width: 900px) {
+
+    .disaster-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .disaster-container {
+        grid-template-columns: 1fr;
+    }
+
+}
+/* ==========================
+   Emergency Statistics UI
+========================== */
+
+.stats {
+    padding: 70px 20px;
+    background: #f5f9ff;
+    text-align: center;
+}
+
+.stats h2 {
+    color: #064e9b;
+    font-size: 38px;
+    margin-bottom: 40px;
+}
+
+.stats-container {
+    max-width: 1200px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.stat-card {
+    background: white;
+    padding: 30px 20px;
+    border-radius: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    border: 1px solid #e5edf7;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.14);
+}
+
+.stat-icon {
+    font-size: 45px;
+    margin-bottom: 12px;
+}
+
+.stat-card h3 {
+    font-size: 42px;
+    color: #0788c9;
+    margin: 5px 0;
+}
+
+.stat-card p {
+    color: #555;
+    font-size: 17px;
+    margin: 8px 0 20px;
+}
+
+.stat-card button {
+    border: none;
+    background: #0788c9;
+    color: white;
+    padding: 11px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.stat-card button:hover {
+    background: #064e9b;
+    transform: scale(1.05);
+}
+
+
+/* Responsive */
+
+@media (max-width: 900px) {
+
+    .stats-container {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .stats-container {
+        grid-template-columns: 1fr;
+    }
+
+    .stats h2 {
+        font-size: 30px;
+    }
+
+}
+/* ==========================
+   MODERN NAVIGATION BAR
+========================== */
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 999;
+
+    background: rgba(2, 62, 138, 0.96);
+
+    backdrop-filter: blur(10px);
+
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+}
+
+.nav-container {
+    max-width: 1300px;
+    margin: auto;
+
+    padding: 14px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+/* Logo */
+
+.nav-logo {
+    color: white;
+
+    font-size: 20px;
+    font-weight: 700;
+
+    white-space: nowrap;
+}
+
+.nav-logo span {
+    margin-left: 5px;
+}
+
+/* Navigation Links */
+
+.nav-links {
+    display: flex;
+
+    align-items: center;
+
+    gap: 28px;
+
+    list-style: none;
+}
+
+.nav-links li {
+    margin: 0;
+}
+
+.nav-links a {
+    position: relative;
+
+    color: white;
+
+    text-decoration: none;
+
+    font-size: 15px;
+
+    font-weight: 500;
+
+    padding: 8px 2px;
+
+    transition: 0.3s;
+}
+
+/* Hover underline */
+
+.nav-links a::after {
+
+    content: "";
+
+    position: absolute;
+
+    left: 0;
+    bottom: 0;
+
+    width: 0;
+    height: 2px;
+
+    background: #4fc3f7;
+
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links a.active::after {
+
+    width: 100%;
+}
+
+.nav-links a:hover,
+.nav-links a.active {
+
+    color: #4fc3f7;
+}
+
+/* Emergency Button */
+
+.nav-emergency a {
+
+    display: inline-block;
+
+    padding: 9px 18px;
+
+    background: #e63946;
+
+    color: white;
+
+    text-decoration: none;
+
+    border-radius: 25px;
+
+    font-weight: 700;
+
+    font-size: 14px;
+
+    transition: 0.3s;
+}
+
+.nav-emergency a:hover {
+
+    background: #c1121f;
+
+    transform: translateY(-2px);
+
+    box-shadow: 0 5px 12px rgba(0, 0, 0, 0.25);
+}
+
+/* ==========================
+   NAVBAR DARK MODE
+========================== */
+
+.dark-mode .navbar {
+
+    background: rgba(20, 20, 20, 0.97);
+
+}
+
+/* ==========================
+   NAVBAR MOBILE
+========================== */
+
+@media (max-width: 900px) {
+
+    .nav-container {
+
+        flex-direction: column;
+
+        gap: 12px;
+
+    }
+
+    .nav-links {
+
+        flex-wrap: wrap;
+
+        justify-content: center;
+
+        gap: 15px;
+
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .navbar {
+
+        position: relative;
+
+    }
+
+    .nav-container {
+
+        padding: 15px;
+
+    }
+
+    .nav-links {
+
+        flex-direction: column;
+
+        gap: 10px;
+
+    }
+
+    .nav-emergency {
+
+        margin-top: 5px;
+
+    }
+
+}
+/* ==========================
+   HERO STATUS
+========================== */
+
+.hero-status {
+    position: relative;
+    z-index: 2;
+
+    margin-top: 10px;
+
+    padding: 10px 20px;
+
+    border-radius: 30px;
+
+    background: rgba(255, 255, 255, 0.12);
+
+    border: 1px solid rgba(255, 255, 255, 0.3);
+
+    color: white;
+
+    font-size: 14px;
+
+    backdrop-filter: blur(8px);
+
+    animation: statusPulse 2s infinite;
+}
+
+@keyframes statusPulse {
+
+    0%, 100% {
+        opacity: 0.8;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+}
+/* ==========================
+   RESOURCE FINDER SUBTITLE
+========================== */
+
+.section-subtitle {
+    max-width: 700px;
+    margin: -25px auto 35px;
+
+    color: #666;
+
+    font-size: 17px;
+
+    line-height: 1.6;
+}
+
+.dark-mode .section-subtitle {
+    color: #cccccc;
+}
+/* ==========================
+   FOOTER
+========================== */
+
+.site-footer {
+    background: #023e8a;
+    color: white;
+    padding: 50px 10% 25px;
+    text-align: center;
+}
+
+.footer-content {
+    max-width: 900px;
+    margin: auto;
+}
+
+.site-footer h3 {
+    font-size: 25px;
+    margin-bottom: 15px;
+}
+
+.site-footer p {
+    color: #e0f2ff;
+    line-height: 1.7;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #4fc3f7;
+}
+
+.footer-copy {
+    border-top: 1px solid rgba(255,255,255,0.2);
+    padding-top: 20px;
+    margin-top: 20px;
+    font-size: 14px;
+}
+
+.dark-mode .site-footer {
+    background: #111827;
+}
