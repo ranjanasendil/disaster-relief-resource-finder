@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Disaster Relief Resource Finder</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <!-- Leaflet Map -->
+<link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script
+    src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js">
+</script>
+</head>
+<body>
+<header>
+
+    <h1>🌍 Disaster Relief Resource Finder</h1>
+
+    <button id="themeToggle">
+        🌙 Dark Mode
+    </button>
+
+</header>
+<nav class="navbar">
+
+    <div class="nav-container">
+
+        <div class="nav-logo">
+            🌍 <span>Disaster Relief</span>
+        </div>
+
+        <ul class="nav-links">
+
+            <li>
+                <a href="#home" class="active">Home</a>
+            </li>
+
+            <li>
+                <a href="#disasters">Disasters</a>
+            </li>
+
+            <li>
+                <a href="#resources">Resources</a>
+            </li>
+
+            <li>
+                <a href="#weather">Weather</a>
+            </li>
+
+            <li>
+                <a href="#safety">Safety</a>
+            </li>
+
+            <li>
+                <a href="#volunteer">Volunteer</a>
+            </li>
+
+        </ul>
+
+        <div class="nav-emergency">
+            <a href="tel:112">📞 112</a>
+        </div>
+
+    </div>
+
+</nav>
+<section class="alert-section">
+
+    <div class="alert-box">
+        <span class="alert-icon">🚨</span>
+
+        <div>
+            <h2>Emergency Alert</h2>
+            <p id="alertMessage">
+                No active emergency alerts at this time.
+            </p>
+        </div>
+
+        <button onclick="showAlertDetails()">
+            View Details
+        </button>
+    </div>
+
+</section>
+<section class="hero" id="home">
+
+    <h2>Your Safety Starts Here</h2>
+
+    <p>
+        Find emergency shelters, hospitals, relief camps,
+        food centers and disaster updates quickly during emergencies.
+    </p>
+
+<div class="hero-buttons">
+    <a href="#resources" class="btn">🔎 Find Resources</a>
+    <a href="#statistics" class="btn-secondary">📊 Explore Dashboard</a>
+</div>
+</section>
+<section class="stats" id="statistics">
+
+    <h2>Emergency Response Statistics</h2>
+
+<div class="stat-card" onclick="showStatInfo('alerts')">
+    <h3>🚨</h3>
+    <h4 class="counter" data-target="12">0</h4>
+    <p>Active Alerts</p>
+</div>
+
+<div class="stat-card" onclick="showStatInfo('hospitals')">
+    <h3>🏥</h3>
+    <h4 class="counter" data-target="148">0</h4>
+    <p>Hospitals</p>
+</div>
+
+<div class="stat-card" onclick="showStatInfo('shelters')">
+    <h3>🏠</h3>
+    <h4 class="counter" data-target="64">0</h4>
+    <p>Shelters</p>
+</div>
+
+<div class="stat-card" onclick="showStatInfo('rescue')">
+    <h3>🚑</h3>
+    <h4 class="counter" data-target="220">0</h4>
+    <p>Rescue Teams</p>
+</div>
+</section>
+
+<!-- ==========================
+     Disaster Types Section
+=========================== -->
+
+<section class="disasters" id="disasters">
+
+    <h2>Disaster Types</h2>
+
+    <div class="disaster-container">
+
+        <div class="disaster-card">
+            <div class="icon">🌊</div>
+            <h3>Flood</h3>
+            <p>
+                Learn about flood safety,
+                emergency preparation and evacuation.
+            </p>
+            <button class="card-btn" onclick="showDisasterInfo('flood')">Learn More</button>
+        </div>
+
+        <div class="disaster-card">
+            <div class="icon">🔥</div>
+            <h3>Fire</h3>
+            <p>
+                Fire safety tips, emergency exits
+                and rescue procedures.
+            </p>
+            <button class="card-btn" onclick="showDisasterInfo('fire')">Learn More</button>
+        </div>
+
+        <div class="disaster-card">
+            <div class="icon">🌪️</div>
+            <h3>Cyclone</h3>
+            <p>
+                Stay updated with cyclone alerts
+                and shelter information.
+            </p>
+            <button class="card-btn" onclick="showDisasterInfo('cyclone')">Learn More</button>
+        </div>
+
+        <div class="disaster-card">
+            <div class="icon">🌍</div>
+            <h3>Earthquake</h3>
+            <p>
+                Know what to do before,
+                during and after an earthquake.
+            </p>
+            <button class="card-btn" onclick="showDisasterInfo('earthquake')">Learn More</button>
+        </div>
+
+    </div>
+
+</section>
+<section class="resources" id="resources">
+
+    <h2>Find Emergency Resources</h2>
+
+    <div class="search-box">
+
+<input type="text" id="city" placeholder="Enter your city or location">
+
+<button onclick="getMyLocation()" class="location-btn">
+    📍 Use My Location
+</button>
+
+        <select id="disaster">
+
+            <option>Select Disaster</option>
+
+            <option>Flood</option>
+
+            <option>Fire</option>
+
+            <option>Cyclone</option>
+
+            <option>Earthquake</option>
+
+        </select>
+
+        <button onclick="searchResources()">Search</button>
+        <div id="results"></div>
+        <div id="map"></div>
+        </div>
+
+</section>
+<!-- ==========================
+     Weather Information
+=========================== -->
+
+<section class="weather" id="weather">
+
+    <h2>🌤 Live Weather</h2>
+    <p class="section-subtitle">
+    Check current weather conditions to stay prepared during emergencies.
+</p>
+
+    <div class="weather-box">
+
+        <input
+            type="text"
+            id="weatherCity"
+            placeholder="Enter City">
+
+        <button onclick="getWeather()">
+            Check Weather
+        </button>
+
+        <div id="weatherResult"></div>
+
+    </div>
+
+</section>
+<!-- ==========================
+     Emergency Contacts Section
+========================== -->
+
+<section class="contacts" id="contacts">
+
+    <h2>📞 Emergency Contacts</h2>
+    <p class="section-subtitle">
+    Quick access to essential emergency services when every second matters.
+</p>
+
+    <div class="contact-container">
+        <div class="contact-card">
+    <div class="contact-icon">🚨</div>
+    <h3>Emergency</h3>
+
+    <a href="tel:112" class="call-btn">
+        📞 Call 112
+    </a>
+</div>
+
+        <div class="contact-card">
+    <div class="contact-icon">🚑</div>
+    <h3>Ambulance</h3>
+
+    <a href="tel:108" class="call-btn">
+        📞 Call 108
+    </a>
+</div>
+<div class="contact-card">
+    <div class="contact-icon">🚒</div>
+    <h3>Fire & Rescue</h3>
+
+    <a href="tel:101" class="call-btn">
+        📞 Call 101
+    </a>
+</div>
+
+      <div class="contact-card">
+    <div class="contact-icon">👮</div>
+    <h3>Police</h3>
+
+    <a href="tel:100" class="call-btn">
+        📞 Call 100
+    </a>
+</div>
+
+</section>
+<!-- ==========================
+     Safety Tips Section
+========================== -->
+<section class="safety" id="safety">
+
+    <h2>🛡️ Emergency Safety Tips</h2>
+    <p class="section-subtitle">
+    Essential safety guidance to help you prepare, respond and stay protected during disasters.
+</p>
+
+    <div class="safety-container">
+
+        <div class="safety-card">
+            <div class="icon">🌊</div>
+
+            <h3>Flood Safety</h3>
+
+            <ul>
+                <li>Move to higher ground.</li>
+                <li>Avoid walking through flood water.</li>
+                <li>Keep drinking water and food ready.</li>
+                <li>Follow official evacuation instructions.</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <div class="icon">🔥</div>
+
+            <h3>Fire Safety</h3>
+
+            <ul>
+                <li>Stay calm and leave the building safely.</li>
+                <li>Do not use elevators during a fire.</li>
+                <li>Stay low if there is smoke.</li>
+                <li>Call the emergency services.</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <div class="icon">🌪️</div>
+
+            <h3>Cyclone Safety</h3>
+
+            <ul>
+                <li>Stay indoors during strong winds.</li>
+                <li>Keep emergency supplies ready.</li>
+                <li>Stay away from windows.</li>
+                <li>Follow official weather updates.</li>
+            </ul>
+        </div>
+
+        <div class="safety-card">
+            <div class="icon">🌍</div>
+
+            <h3>Earthquake Safety</h3>
+
+            <ul>
+                <li>Drop, cover and hold on.</li>
+                <li>Stay away from windows and glass.</li>
+                <li>Move to a safe open area when appropriate.</li>
+                <li>Follow emergency instructions.</li>
+            </ul>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     Latest Disaster Updates
+========================== -->
+<section class="news" id="news">
+
+    <h2>📰 Latest Disaster Updates</h2>
+    <p class="section-subtitle">
+    Stay informed with important disaster alerts and safety updates.
+</p>
+
+    <div class="news-container">
+
+        <div class="news-card">
+
+            <div class="news-icon">🌧️</div>
+
+            <h3>Heavy Rainfall</h3>
+
+            <p>
+                Stay updated with local weather conditions
+                and follow official safety instructions.
+            </p>
+
+            <button class="news-btn"
+                onclick="showNews('Heavy Rainfall')">
+                Read Update
+            </button>
+
+        </div>
+
+
+        <div class="news-card">
+
+            <div class="news-icon">🌊</div>
+
+            <h3>Flood Advisory</h3>
+
+            <p>
+                Residents in low-lying areas should remain
+                alert and follow evacuation instructions.
+            </p>
+
+            <button class="news-btn"
+                onclick="showNews('Flood Advisory')">
+                Read Update
+            </button>
+
+        </div>
+
+
+        <div class="news-card">
+
+            <div class="news-icon">🌪️</div>
+
+            <h3>Cyclone Update</h3>
+
+            <p>
+                Monitor official weather updates and keep
+                emergency supplies ready.
+            </p>
+
+            <button class="news-btn"
+                onclick="showNews('Cyclone Update')">
+                Read Update
+            </button>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ==========================
+     Volunteer Registration
+========================== -->
+
+<section class="volunteer" id="volunteer">
+
+    <h2>Become a Volunteer</h2>
+    <p class="section-subtitle">
+    Join the emergency response community and help support people affected by disasters.
+</p>
+
+    <form id="volunteerForm">
+
+        <input type="text"
+               id="name"
+               placeholder="Full Name"
+               required>
+
+        <input type="email"
+               id="email"
+               placeholder="Email Address"
+               required>
+
+        <input type="tel"
+               id="phone"
+               placeholder="Phone Number"
+               required>
+
+        <input type="text"
+               id="volunteerCity"
+               placeholder="City"
+               required>
+
+        <select id="availability">
+            <option>Weekend</option>
+            <option>Weekdays</option>
+            <option>Any Time</option>
+        </select>
+
+        <button type="button" onclick="showVolunteerSuccess()">
+            Register
+        </button>
+
+    </form>
+
+    <p id="successMessage"></p>
+
+</section>
+<!-- ==========================
+     Popup Modal
+========================== -->
+
+<div id="newsModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close">&times;</span>
+
+        <h2 id="modalTitle"></h2>
+
+        <p id="modalText"></p>
+
+    </div>
+
+</div>
+<button id="topBtn" title="Go to Top">⬆️</button>
+<div id="disasterModal" class="modal">
+
+    <div class="modal-content">
+
+        <span class="close" onclick="closeDisasterInfo()">&times;</span>
+
+        <h2 id="disasterModalTitle"></h2>
+
+        <p id="disasterModalText"></p>
+
+    </div>
+
+</div>
+<script src="js/main.js"></script>
+<footer class="site-footer">
+
+    <div class="footer-content">
+
+        <h3>🌍 Disaster Relief Resource Finder</h3>
+
+        <p>
+            Helping communities find emergency resources,
+            safety information and disaster updates when they need them most.
+        </p>
+
+        <div class="footer-links">
+            <a href="#home">Home</a>
+            <a href="#resources">Resources</a>
+            <a href="#weather">Weather</a>
+            <a href="#contacts">Emergency Contacts</a>
+            <a href="#volunteer">Volunteer</a>
+        </div>
+
+        <p class="footer-copy">
+            © 2026 Disaster Relief Resource Finder | Built for Emergency Awareness & Community Support
+        </p>
+
+    </div>
+
+</footer>
+</body>
+</html>
+</section>
